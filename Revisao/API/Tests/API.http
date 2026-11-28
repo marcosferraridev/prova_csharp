@@ -1,0 +1,34 @@
+@BaseUrl = http://localhost:5073
+
+@livroId = 1
+
+GET {{BaseUrl}}/
+
+###
+GET {{BaseUrl}}/api/livros/listar
+
+###
+GET {{BaseUrl}}/api/livros/buscar/{{livroId}}
+
+###
+POST {{BaseUrl}}/api/livros/cadastrar
+Content-Type: application/json
+
+{
+  "titulo": "Livro Teste",
+  "autor": "Autor Teste",
+  "anoPublicacao": 2024
+}
+
+###
+PUT {{BaseUrl}}/api/livros/alterar/{{livroId}}
+Content-Type: application/json
+
+{
+  "titulo": "Livro Atualizado",
+  "autor": "Autor Atualizado",
+  "anoPublicacao": 2026
+}
+
+###
+DELETE {{BaseUrl}}/api/livros/excluir/{{livroId}}
