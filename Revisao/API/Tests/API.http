@@ -15,8 +15,8 @@ POST {{BaseUrl}}/api/livros/cadastrar
 Content-Type: application/json
 
 {
-  "titulo": "Livro Teste",
-  "autor": "Autor Teste",
+  "nome": "Livro maze runner",
+  "autor": "Autor maze runner",
   "anoPublicacao": 2024
 }
 
@@ -25,7 +25,7 @@ PUT {{BaseUrl}}/api/livros/alterar/{{livroId}}
 Content-Type: application/json
 
 {
-  "titulo": "Livro Atualizado",
+  "nome": "Livro Atualizado",
   "autor": "Autor Atualizado",
   "anoPublicacao": 2026
 }

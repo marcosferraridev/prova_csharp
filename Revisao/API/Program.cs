@@ -8,15 +8,17 @@ builder.Services.AddDbContext<AppDataContext>();
 
 builder.Services.AddCors(Options =>
 {
-    Options.AddPolicy("CorsPolicy", builder =>
+    Options.AddPolicy("AcessoTotal", policy =>
     {
-        builder.AllowAnyOrigin()
+        policy.AllowAnyOrigin()
                .AllowAnyMethod()
                .AllowAnyHeader();
     });
 });
 
 var app = builder.Build();
+
+app.UseCors("AcessoTotal");
 
 app.MapGet("/", () => "Teste da API de Revisão");
 
@@ -62,14 +64,12 @@ app.MapPut("/api/livros/alterar/{id}", ([FromServices] AppDataContext ctx, [From
         return Results.NotFound("Livro não encontrado");
     }
 
-    livro.Titulo = livroAtualizado.Titulo;
+    livro.Nome = livroAtualizado.Nome;
     livro.Autor = livroAtualizado.Autor;
-    
+
     ctx.Livros.Update(livro);
     ctx.SaveChanges();
     return Results.Ok(livro);
 });
-
-app.UseCors("AcessoTotal");
 
 app.Run();
