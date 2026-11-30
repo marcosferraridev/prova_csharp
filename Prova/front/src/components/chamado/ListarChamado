@@ -1,0 +1,56 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { Chamado } from "../../models/Chamado";
+import { Link } from "react-router-dom";
+
+function ListarChamado() {
+
+    const [chamado, setchamado] = useState<Chamado[]>([]);
+
+    useEffect(() => {
+        LisatarChamadoAPI();
+    }, []);
+
+
+    async function LisatarChamadoAPI() { 
+        try {
+            const resposta = await axios.get<Chamado[]>("http://localhost:5000/api/chamado/listar");
+            setchamado(resposta.data);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+  
+    }
+
+    return (
+        <div>
+            <h1>Listar Chamado</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Descricao</th>
+                        <th>Criado Em</th>
+                        <th>Alterar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {chamado.map(chamado => (
+                        <tr key={chamado.id}>
+                            <td>{chamado.id}</td>
+                            <td>{chamado.descricao}</td>
+                            <td>{chamado.criadoEm}</td>
+                            <td>
+                                <Link to={`/chamado/alterar/${chamado.id}`}>Alterar</Link>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+    );
+
+
+export default ListarChamado;
